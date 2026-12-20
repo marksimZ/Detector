@@ -1,0 +1,41 @@
+[package]
+name = "detector"
+version = "0.1.0"
+description = "Multi-Harness Token, Context & Model Routing Monitor"
+authors = ["Detector"]
+edition = "2021"
+
+[lib]
+name = "detector_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+futures-util = "0.3"
+axum = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json", "gzip"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+ruzstd = "0.7"
+notify = "6"
+chrono = { version = "0.4", features = ["serde"] }
+bytes = "1"
+http = "1"
+urlencoding = "2"
+dirs = "5"
+walkdir = "2"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+tiktoken-rs = "0.12"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[dev-dependencies]
+tempfile = "3"

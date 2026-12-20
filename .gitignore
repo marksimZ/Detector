@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+
+# Local workspace instructions
+AGENTS.md
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local databases & logs
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
